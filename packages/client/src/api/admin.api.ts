@@ -1,7 +1,10 @@
 import api from './axios'
 import type { User, Wishlist } from '@resource-center/shared'
+import { adminGraphqlApi } from './admin.graphql'
 
-export const adminApi = {
+const USE_GRAPHQL = import.meta.env.VITE_ENABLE_GRAPHQL === 'true'
+
+const restAdminApi = {
   async getUsers(search?: string): Promise<User[]> {
     const { data } = await api.get('/admin/users', { params: { search } })
     return data.users
@@ -30,3 +33,5 @@ export const adminApi = {
     await api.delete(`/admin/items/${itemId}/reserve`)
   },
 }
+
+export const adminApi = USE_GRAPHQL ? adminGraphqlApi : restAdminApi

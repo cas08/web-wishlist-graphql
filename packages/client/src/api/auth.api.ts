@@ -1,7 +1,10 @@
 import api from './axios'
 import type { User, RegisterInput, LoginInput, UpdateProfileInput, ChangePasswordInput, ForgotPasswordInput, ResetPasswordInput } from '@resource-center/shared'
+import { authGraphqlApi } from './auth.graphql'
 
-export const authApi = {
+const USE_GRAPHQL = import.meta.env.VITE_ENABLE_GRAPHQL === 'true'
+
+const restAuthApi = {
   async register(input: RegisterInput): Promise<{ user: User; message: string }> {
     const { data } = await api.post('/auth/register', input)
     return data
@@ -50,3 +53,5 @@ export const authApi = {
     return data
   },
 }
+
+export const authApi = USE_GRAPHQL ? authGraphqlApi : restAuthApi

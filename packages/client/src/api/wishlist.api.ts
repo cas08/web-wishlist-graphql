@@ -1,7 +1,10 @@
 import api from './axios'
 import type { Wishlist, CreateWishlistInput, UpdateWishlistInput } from '@resource-center/shared'
+import { wishlistGraphqlApi } from './wishlist.graphql'
 
-export const wishlistApi = {
+const USE_GRAPHQL = import.meta.env.VITE_ENABLE_GRAPHQL === 'true'
+
+const restWishlistApi = {
   async getAll(params?: { search?: string; occasion?: string }): Promise<Wishlist[]> {
     const { data } = await api.get('/wishlists', { params })
     return data.wishlists
@@ -36,3 +39,5 @@ export const wishlistApi = {
     await api.delete(`/wishlists/${id}`)
   },
 }
+
+export const wishlistApi = USE_GRAPHQL ? wishlistGraphqlApi : restWishlistApi

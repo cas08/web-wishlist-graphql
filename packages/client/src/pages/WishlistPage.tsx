@@ -269,7 +269,7 @@ export function WishlistPage() {
                 isOwner={isOwner}
                 currentUserId={user?.id}
                 isAdmin={isAdmin}
-                onToggle={(itemId) => toggleItem.mutateAsync(itemId)}
+                onToggle={(itemId) => toggleItem.mutateAsync(itemId).then(() => {})}
                 onDelete={handleDeleteItemClick}
                 onReserve={handleReserve}
                 onCancel={handleCancel}
